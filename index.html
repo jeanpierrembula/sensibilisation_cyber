@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersécurité 2025 - Conférence Complète</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a0f1e;
+            --primary-blue: #1e40af;
+            --accent-blue: #3b82f6;
+            --light-blue: #60a5fa;
+            --danger-red: #dc2626;
+            --success-green: #16a34a;
+            --warning-orange: #ea580c;
+            --text-light: #f8fafc;
+            --text-gray: #cbd5e1;
+            --bg-dark: #0a0f1e;
+            --bg-card: #1e293b;
+            --border-color: #334155;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1a2942 100%);
+            color: var(--text-light);
+            overflow: hidden;
+            line-height: 1.6;
+            height: 100vh;
+        }
+
+        /* Container - Fixed Height No Scroll */
+        .container {
+            max-width: 100%;
+            height: 100vh;
+            padding: 80px 30px 30px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Navigation */
+        .nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 15, 30, 0.98);
+            backdrop-filter: blur(15px);
+            padding: 12px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 3px solid var(--accent-blue);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-blue) 100%);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.4s ease;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.5);
+        }
+
+        .slide-counter {
+            color: var(--text-gray);
+            font-size: 1rem;
+            font-weight: 700;
+            min-width: 85px;
+            text-align: center;
+            padding: 6px 14px;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 6px;
+        }
+
+        /* Slides - NO SCROLL, FIXED HEIGHT */
+        .slide {
+            display: none;
+            width: 100%;
+            max-height: calc(100vh - 110px);
+            animation: slideIn 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            overflow: hidden;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(80px) rotateY(8deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) rotateY(0);
+            }
+        }
+
+        /* Slide Content Wrapper - Scrollable if needed but optimized to fit */
+        .slide-content {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 15px;
+            overflow-y: auto;
+            max-height: 100%;
+        }
+
+        .slide-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .slide-content::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        .slide-content::-webkit-scrollbar-thumb {
+            background: var(--accent-blue);
+            border-radius: 4px;
+        }
+
+        /* Title Slide */
+        .title-slide {
+            text-align: center;
+            animation: zoomIn 1s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .title-slide h1 {
+            font-size: 3.8rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 50%, #93c5fd 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease-in-out infinite;
+            line-height: 1.2;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(20deg); }
+        }
+
+        .title-slide .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Slide Header */
+        .slide-header {
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--accent-blue);
+            animation: slideInLeft 0.7s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide-header h2 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: var(--text-light);
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .slide-header .tagline {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            font-style: italic;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            animation: popIn 0.6s ease-out backwards;
+        }
+
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.2s; }
+        .stat-card:nth-child(3) { animation-delay: 0.3s; }
+        .stat-card:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5) rotate(-5deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0);
+            }
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--accent-blue), var(--light-blue));
+            transition: width 0.5s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px) rotate(1deg);
+            box-shadow: 0 12px 35px rgba(59, 130, 246, 0.4);
+            border-color: var(--accent-blue);
+        }
+
+        .stat-card:hover::before {
+            width: 100%;
+            opacity: 0.1;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--accent-blue);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(59, 130, 246, 0.3);
+        }
+
+        .stat-label {
+            font-size: 1.15rem;
+            color: var(--text-gray);
+            line-height: 1.5;
+        }
+
+        /* Content Box */
+        .content-box {
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 18px 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            animation: fadeInScale 0.7s ease-out;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .content-box h3 {
+            font-size: 1.6rem;
+            color: var(--accent-blue);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .content-box p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        /* Feature List */
+        .feature-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .feature-list li {
+            padding: 12px 20px;
+            margin: 10px 0;
+            background: rgba(59, 130, 246, 0.12);
+            border-left: 4px solid var(--accent-blue);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-size: 1.15rem;
+            transition: all 0.4s ease;
+            animation: slideInRight 0.6s ease-out backwards;
+        }
+
+        .feature-list li:nth-child(1) { animation-delay: 0.1s; }
+        .feature-list li:nth-child(2) { animation-delay: 0.2s; }
+        .feature-list li:nth-child(3) { animation-delay: 0.3s; }
+        .feature-list li:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .feature-list li:hover {
+            background: rgba(59, 130, 246, 0.25);
+            transform: translateX(12px) scale(1.02);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .feature-list li strong {
+            color: var(--accent-blue);
+            font-weight: 800;
+        }
+
+        /* Alert Boxes */
+        .alert {
+            padding: 18px 22px;
+            border-radius: 10px;
+            margin: 18px 0;
+            border-left: 5px solid;
+            font-size: 1.15rem;
+            line-height: 1.7;
+            animation: bounceIn 0.7s ease-out;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+
+        .alert-danger {
+            background: rgba(220, 38, 38, 0.2);
+            border-color: var(--danger-red);
+            color: #fca5a5;
+        }
+
+        .alert-warning {
+            background: rgba(234, 88, 12, 0.2);
+            border-color: var(--warning-orange);
+            color: #fdba74;
+        }
+
+        .alert-success {
+            background: rgba(22, 163, 74, 0.2);
+            border-color: var(--success-green);
+            color: #86efac;
+        }
+
+        .alert-info {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: var(--accent-blue);
+            color: #93c5fd;
+        }
+
+        /* Break Slide */
+        .break-slide {
+            text-align: center;
+            padding: 60px 30px;
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #60a5fa 100%);
+            border-radius: 20px;
+            animation: rotateIn 1s ease-out;
+            box-shadow: 0 15px 50px rgba(59, 130, 246, 0.5);
+        }
+
+        @keyframes rotateIn {
+            from {
+                opacity: 0;
+                transform: rotate(-180deg) scale(0);
+            }
+            to {
+                opacity: 1;
+                transform: rotate(0) scale(1);
+            }
+        }
+
+        .break-slide h2 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 25px;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .break-slide p {
+            font-size: 1.8rem;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 15px;
+        }
+
+        .break-slide .emoji {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            display: block;
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Big Stat Slide */
+        .big-stat-slide {
+            text-align: center;
+            padding: 60px 30px;
+            animation: zoomBounce 1.2s ease-out;
+        }
+
+        @keyframes zoomBounce {
+            0% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .big-stat-slide .giant-number {
+            font-size: 9rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 50%, #93c5fd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            margin-bottom: 30px;
+            text-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .big-stat-slide .stat-description {
+            font-size: 2.2rem;
+            color: var(--text-gray);
+            font-weight: 600;
+        }
+
+        /* Glossaire Grid - Compact */
+        .glossary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .glossary-item {
+            background: var(--bg-card);
+            border: 2px solid var(--accent-blue);
+            border-radius: 10px;
+            padding: 18px;
+            transition: all 0.4s ease;
+            animation: flipIn 0.7s ease-out backwards;
+        }
+
+        .glossary-item:nth-child(1) { animation-delay: 0.1s; }
+        .glossary-item:nth-child(2) { animation-delay: 0.2s; }
+        .glossary-item:nth-child(3) { animation-delay: 0.3s; }
+        .glossary-item:nth-child(4) { animation-delay: 0.4s; }
+        .glossary-item:nth-child(5) { animation-delay: 0.5s; }
+        .glossary-item:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes flipIn {
+            from {
+                opacity: 0;
+                transform: rotateY(-90deg);
+            }
+            to {
+                opacity: 1;
+                transform: rotateY(0);
+            }
+        }
+
+        .glossary-item:hover {
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 12px 35px rgba(59, 130, 246, 0.4);
+        }
+
+        .glossary-term {
+            font-size: 1.4rem;
+            color: var(--accent-blue);
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .glossary-definition {
+            font-size: 0.95rem;
+            color: var(--text-gray);
+            line-height: 1.4;
+        }
+
+        /* EMAIL PHISHING - Compact */
+        .email-mockup {
+            background: white;
+            color: #333;
+            border-radius: 10px;
+            padding: 18px;
+            margin: 18px 0;
+            box-shadow: 0 8px 30px rgba(220, 38, 38, 0.3);
+            border: 3px solid var(--danger-red);
+            animation: shake 0.5s ease-in-out;
+            font-family: Arial, sans-serif;
+            font-size: 0.95rem;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .email-header {
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+        }
+
+        .email-from {
+            font-size: 0.95rem;
+            margin: 6px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .email-from strong {
+            color: #1e40af;
+        }
+
+        .suspicious-indicator {
+            background: var(--danger-red);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            animation: blink 1s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .email-subject {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--danger-red);
+            margin: 8px 0;
+        }
+
+        .email-body {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #374151;
+        }
+
+        .email-body p {
+            margin: 8px 0;
+        }
+
+        .fake-button {
+            background: #1877f2;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 15px 0;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            position: relative;
+            animation: pulse 1.5s ease-in-out infinite;
+            font-size: 0.9rem;
+        }
+
+        .fake-button::after {
+            content: '⚠️ MALVEILLANT';
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--danger-red);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            white-space: nowrap;
+        }
+
+        /* RANSOMWARE SCREEN - Compact */
+        .ransomware-screen {
+            background: #000;
+            color: #ff0000;
+            border: 4px solid #ff0000;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 18px 0;
+            text-align: center;
+            animation: glitch 2s ease-in-out infinite;
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.5);
+        }
+
+        @keyframes glitch {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(2px, -2px); }
+            60% { transform: translate(-2px, -2px); }
+            80% { transform: translate(2px, 2px); }
+        }
+
+        .ransomware-screen h3 {
+            font-size: 2.2rem;
+            color: #ff0000;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px #ff0000;
+            animation: flicker 1.5s ease-in-out infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .ransomware-screen p {
+            font-size: 1rem;
+            color: #ffff00;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .countdown {
+            font-size: 3rem;
+            color: #ff0000;
+            font-weight: 900;
+            margin: 20px 0;
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        /* DEEPFAKE - Compact */
+        .deepfake-demo {
+            background: var(--bg-card);
+            border: 3px solid var(--warning-orange);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 18px 0;
+            animation: fadeInScale 0.7s ease-out;
+        }
+
+        .video-call-mockup {
+            background: #1a1a1a;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .video-participants {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .participant {
+            background: #2a2a2a;
+            border: 2px solid #444;
+            border-radius: 8px;
+            padding: 40px 15px;
+            text-align: center;
+            position: relative;
+        }
+
+        .participant.fake {
+            border-color: var(--danger-red);
+            animation: glitch 1s ease-in-out infinite;
+        }
+
+        .participant-name {
+            font-size: 0.9rem;
+            color: white;
+            margin-top: 10px;
+            font-weight: 700;
+        }
+
+        .fake-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: var(--danger-red);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            animation: blink 1s ease-in-out infinite;
+        }
+
+        /* PASSWORD TESTER - Compact */
+        .password-tester {
+            background: var(--bg-card);
+            border: 2px solid var(--accent-blue);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 18px 0;
+            animation: fadeInScale 0.7s ease-out;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 12px 18px;
+            font-size: 1.15rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--primary-dark);
+            color: var(--text-light);
+            margin: 12px 0;
+            transition: all 0.3s ease;
+        }
+
+        .password-input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .strength-meter {
+            height: 12px;
+            background: var(--border-color);
+            border-radius: 8px;
+            margin: 12px 0;
+            overflow: hidden;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0;
+            transition: all 0.5s ease;
+            border-radius: 8px;
+        }
+
+        .strength-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        /* MFA EXAMPLES - Compact */
+        .mfa-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .mfa-example {
+            background: var(--bg-card);
+            border: 2px solid var(--accent-blue);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            animation: popIn 0.6s ease-out backwards;
+        }
+
+        .mfa-example:nth-child(1) { animation-delay: 0.2s; }
+        .mfa-example:nth-child(2) { animation-delay: 0.4s; }
+        .mfa-example:nth-child(3) { animation-delay: 0.6s; }
+
+        .mfa-example:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 12px 35px rgba(59, 130, 246, 0.4);
+        }
+
+        .mfa-icon {
+            font-size: 3rem;
+            margin-bottom: 12px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .mfa-title {
+            font-size: 1.3rem;
+            color: var(--accent-blue);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .mfa-description {
+            font-size: 0.95rem;
+            color: var(--text-gray);
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .mfa-code {
+            background: var(--primary-dark);
+            color: var(--accent-blue);
+            font-size: 1.8rem;
+            font-weight: 900;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            letter-spacing: 6px;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Process Flow - Compact */
+        .process-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .process-step {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            background: var(--bg-card);
+            padding: 18px;
+            border-radius: 10px;
+            border: 2px solid var(--border-color);
+            transition: all 0.4s ease;
+            animation: slideInRight 0.6s ease-out backwards;
+        }
+
+        .process-step:nth-child(1) { animation-delay: 0.1s; }
+        .process-step:nth-child(2) { animation-delay: 0.2s; }
+        .process-step:nth-child(3) { animation-delay: 0.3s; }
+        .process-step:nth-child(4) { animation-delay: 0.4s; }
+        .process-step:nth-child(5) { animation-delay: 0.5s; }
+
+        .process-step:hover {
+            border-color: var(--accent-blue);
+            transform: translateX(12px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, var(--accent-blue), var(--light-blue));
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: 900;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+
+        .step-content h4 {
+            color: var(--accent-blue);
+            margin-bottom: 6px;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .step-content p {
+            color: var(--text-gray);
+            font-size: 1.05rem;
+            line-height: 1.5;
+        }
+
+        /* Two Column */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--light-blue));
+            transition: width 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 -2px 12px rgba(59, 130, 246, 0.6);
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.25) 0%, rgba(96, 165, 250, 0.15) 100%);
+            border: 3px solid var(--accent-blue);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 25px 0;
+            text-align: center;
+            animation: fadeInScale 0.7s ease-out;
+        }
+
+        .highlight-box h3 {
+            font-size: 2rem;
+            color: var(--accent-blue);
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .highlight-box p {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Speaker Info */
+        .speaker-info {
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px auto;
+            max-width: 650px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+            animation: zoomIn 1s ease-out;
+        }
+
+        .speaker-info h2 {
+            color: var(--accent-blue);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .speaker-info p {
+            color: var(--text-gray);
+            font-size: 1.2rem;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 1024px) {
+            .glossary-grid,
+            .mfa-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            .title-slide h1 {
+                font-size: 3rem;
+            }
+
+            .big-stat-slide .giant-number {
+                font-size: 6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <div class="nav-bar">
+        <div class="logo">
+            🛡️ Cybersécurité 2025
+        </div>
+        <div class="nav-controls">
+            <span class="slide-counter" id="slideCounter">1 / 30</span>
+            <button class="nav-btn" onclick="previousSlide()">← Précédent</button>
+            <button class="nav-btn" onclick="nextSlide()">Suivant →</button>
+        </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div class="container">
+
+        <!-- SLIDE 1: Title -->
+        <div class="slide active">
+            <div class="slide-content">
+                <div class="title-slide">
+                    <h1>Cybersécurité 2025</h1>
+                    <p class="subtitle">Comprendre les Cybermenaces Actuelles et Comment les Détecter</p>
+
+                    <div class="speaker-info">
+                        <h2>Jean Pierre Mbula</h2>
+                        <p><strong>Hacker Éthique & Pentester</strong></p>
+                        <p>📅 08 Novembre 2025 | ⏰ 19:00-20:00</p>
+                        <p>🌐 Conférence Funda | 💻 Google Meet</p>
+                    </div>
+
+                    <div class="highlight-box">
+                        <p style="font-size: 1.5rem;">
+                            <strong>Phishing • Ransomware • Deepfake • FraudGPT<br>
+                            Social Engineering • Protection Pratique</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: Contexte Africain -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h2>🌍 L'Afrique au Cœur du Digital</h2>
+                    <p class="tagline">Notre révolution numérique attire les cybercriminels</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">85%</div>
+                        <div class="stat-label">Africains utilisent mobile pour transactions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">220B $</div>
+                        <div class="stat-label">Contribution mobile à l'économie africaine</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">93M</div>
+                        <div class="stat-label">Attaques au Soudan du Sud (2025)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">100K</div>
+                        <div class="stat-label">Postes cybersécurité à pourvoir</div>
+                    </div>
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>💡 Réalité :</strong> L'Afrique connaît la plus forte croissance digitale au monde. Cela crée des opportunités... pour les attaquants aussi.
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: BREAK - Question -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="break-slide">
+                    <span class="emoji">✋</span>
+                    <h2>Question Rapide</h2>
+                    <p>Avez-vous déjà reçu<br>un email ou SMS suspect ?</p>
+                    <p style="font-size: 1.7rem;">Levez la main si oui !</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: Stats Attaques -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h2>🚨 L'Afrique Sous Attaque</h2>
+                    <p class="tagline">Des chiffres alarmants</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">43M</div>
+                        <div class="stat-label">Attaques en Afrique du Sud</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">23M</div>
+                        <div class="stat-label">Attaques au Nigeria</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">58%</div>
+                        <div class="stat-label">Très préoccupés cybercrime (vs 29% 2023)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">189</div>
+                        <div class="stat-label">Téléphones volés/jour (Afrique du Sud)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: Client-Side Attacks -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h2>🎯 Les Attaques Côté Client</h2>
+                    <p class="tagline">Vous êtes la cible, pas le serveur</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Définition</h3>
+                    <p>Attaque ciblant <strong>directement vous et votre navigateur</strong>, au lieu des serveurs. L'attaquant exploite vos logiciels quotidiens.</p>
+                </div>
+
+                <div class="two-column">
+                    <div class="content-box">
+                        <h3>🔍 Collecte d'Infos</h3>
+                        <ul class="feature-list">
+                            <li><strong>Passive :</strong> OSINT, réseaux sociaux</li>
+                            <li><strong>Active :</strong> Social engineering</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-box">
+                        <h3>⚡ Exploitation</h3>
+                        <ul class="feature-list">
+                            <li><strong>Phishing :</strong> Emails frauduleux</li>
+                            <li><strong>Manipulation :</strong> Psychologie</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: GLOSSAIRE -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h2>📚 Glossaire des Termes</h2>
+                    <p class="tagline">Comprendre le jargon cybersécurité</p>
+                </div>
+
+                <div class="glossary-grid">
+                    <div class="glossary-item">
+                        <div class="glossary-term">🔒 MFA</div>
+                        <div class="glossary-definition">Multi-Factor Authentication = Authentification à plusieurs étapes (code SMS + mot de passe)</div>
+                    </div>
+
+                    <div class="glossary-item">
+                        <div class="glossary-term">🛡️ XDR</div>
+                        <div class="glossary-definition">eXtended Detection = Surveillance étendue de tous systèmes</div>
+                    </div>
+
+                    <div class="glossary-item">
+                        <div class="glossary-term">👁️ EDR</div>
+                        <div class="glossary-definition">Endpoint Detection = Protection vos appareils (PC, mobile)</div>
+                    </div>
+
+                    <div class="glossary-item">
+                        <div class="glossary-term">🐀 RAT</div>
+                        <div class="glossary-definition">Remote Access Trojan = Cheval de Troie contrôle à distance PC</div>
+                    </div>
+
+                    <div class="glossary-item">
+                        <div class="glossary-term">💻 SOC</div>
+                        <div class="glossary-definition">Security Operations Center = Centre surveillance cyber 24/7</div>
+                    </div>
+
+                    <div class="glossary-item">
+                        <div class="glossary-term">🔍 OSINT</div>
+                        <div class="glossary-definition">Open Source Intelligence = Collecte infos sources publiques</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: Info Gathering -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h2>🕵️ Collecte d'Informations</h2>
+                    <p class="tagline">Vous espionner sans que vous le sachiez</p>
+                </div>
+
+                <div class="process-flow">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Réseaux Sociaux</h4>
+                            <p>LinkedIn, Facebook : profils, postes, technologies, contacts</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Moteurs de Recherche</h4>
+                            <p>Google Dorks, Shodan : systèmes exposés, documents</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Sites Web & Forums</h4>
+                            <p>Offres d'emploi, discussions techniques publiques</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-danger">
+                    <strong>🚨 Danger :</strong> Tout ce que vous publiez en ligne peut être utilisé contre vous !
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: BIG STAT - 21 sec -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="big-stat-slide">
+                    <div class="giant-number">21 sec</div>
+                    <p class="stat-description">Temps médian avant qu'une victime<br>clique sur un lien de phishing</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: Social Engineering -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h2>🎭 Social Engineering</h2>
+                    <p class="tagline">L'art de manipuler l'humain</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">cyberattaques impliquent social engineering</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">3.4B</div>
+                        <div class="stat-label">emails phishing envoyés/jour</div>
+                    </div>
+                </div>
+
+                <div class="content-box">
+                    <h3>Failles Psychologiques Exploitées</h3>
+                    <ul class="feature-list">
+                        <li><strong>Désir d'Aider :</strong> Vouloir être serviable</li>
+                        <li><strong>Confiance :</strong> Faire confiance trop facilement</li>
+                        <li><strong>Peur :</strong> Perdre emploi, être en retard</li>
+                        <li><strong>Éviter Conflit :</strong> Éviter confrontations</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 10: BREAK Question 2 -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="break-slide">
+                    <span class="emoji">🤔</span>
+                    <h2>Pause Réflexion</h2>
+                    <p>Combien d'informations personnelles<br>avez-vous partagées sur<br>les réseaux sociaux cette semaine ?</p>
+                    <p style="font-size: 1.6rem;">Pensez-y... 📱</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 11: BIG STAT - +1265% -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="big-stat-slide">
+                    <div class="giant-number">+1265%</div>
+                    <p class="stat-description">Augmentation phishing<br>depuis ChatGPT</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 12: PHISHING AVEC EMAIL RÉALISTE -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h2>🎣 Phishing - Exemple Réel</h2>
+                    <p class="tagline">Saurez-vous repérer les signaux ?</p>
+                </div>
+
+                <div class="email-mockup">
+                    <div class="email-header">
+                        <div class="email-from">
+                            <strong>De:</strong> Facebook Security
+                            <span class="suspicious-indicator">🚨 SUSPECT</span>
+                        </div>
+                        <div class="email-from">
+                            <strong>Email:</strong> ACCOUNTMANAGER@FACEB0OK.COM
+                            <span class="suspicious-indicator">0 ≠ O</span>
+                        </div>
+                        <div class="email-subject">
+                            ⚠️ URGENT: Action requise sur votre compte
+                        </div>
+                    </div>
+
+                    <div class="email-body">
+                        <p>Bonjour,</p>
+                        <p>Nous avons détecté une <strong>activité suspecte</strong> sur votre compte Facebook.</p>
+                        <p><strong style="color: #dc2626;">Si ce n'était pas vous, votre compte sera DÉSACTIVÉ dans 24h.</strong></p>
+
+                        <div style="text-align: center; position: relative;">
+                            <a href="#" class="fake-button" onclick="return false;">Vérifier maintenant</a>
+                        </div>
+
+                        <p style="margin-top: 45px; font-size: 0.85rem;">Merci, L'équipe Facebook</p>
+                    </div>
+                </div>
+
+                <div class="alert alert-danger">
+                    <strong>🚨 Signaux:</strong> Email suspect (0 au lieu de O) • Urgence artificielle • Menace désactivation • Clic immédiat
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 13: Comment Détecter -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h2>✅ Détecter le Phishing</h2>
+                    <p class="tagline">Les signaux d'alerte</p>
+                </div>
+
+                <div class="process-flow">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Vérifier Expéditeur</h4>
+                            <p>Adresse email complète, domaine officiel</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Survoler les Liens</h4>
+                            <p>Avant de cliquer, vérifier destination réelle</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Méfiance Urgence</h4>
+                            <p>Pression temporelle = signal d'alerte rouge</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-success">
+                    <strong>✅ Règle d'Or:</strong> En cas de doute, NE JAMAIS cliquer. Contacter directement l'organisation via canal officiel.
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 14: Spear Phishing -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h2>🎯 Spear Phishing</h2>
+                    <p class="tagline">Attaque ciblée personnalisée</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Différence</h3>
+                    <p><strong>Phishing classique :</strong> Email générique à millions personnes<br>
+                    <strong>Spear Phishing :</strong> Email hautement personnalisé ciblant UNE personne avec infos précises</p>
+                </div>
+
+                <div class="process-flow">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Sélection Cible</h4>
+                            <p>CFO, DRH, Manager IT. Recherche LinkedIn approfondie</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Collecte Infos</h4>
+                            <p>Nom, poste, projets, collègues, événements récents</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Message Personnalisé</h4>
+                            <p>Email ultra-ciblé mentionnant projets réels, noms collègues</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 15: BIG STAT - Deepfake -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="big-stat-slide">
+                    <div class="giant-number">25M $</div>
+                    <p class="stat-description">Volés via deepfake vidéo<br>CFO (Arup, Hong Kong)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 16: RANSOMWARE AVEC EXEMPLE -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h2>🔐 Ransomware</h2>
+                    <p class="tagline">Prise d'otage numérique</p>
+                </div>
+
+                <div class="ransomware-screen">
+                    <h3>🔒 FICHIERS CHIFFRÉS 🔒</h3>
+                    <p>Vos documents, photos, bases de données chiffrés algorithme militaire.</p>
+                    <div class="countdown">72:00:00</div>
+                    <p style="font-size: 1.3rem; color: #ff0000;">💰 RANÇON: 5 BTC (≈ 350 000 USD)</p>
+                    <p>Après 7 jours: DESTRUCTION DÉFINITIVE</p>
+                    <p style="color: #00ff00;">➤ ID: AX7K-92PL-QW45-RT89</p>
+                </div>
+
+                <div class="alert alert-danger">
+                    <strong>🚫 NE PAYEZ JAMAIS !</strong> 64% qui paient ne récupèrent pas tout. Contactez autorités immédiatement.
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 17: Triple Extorsion -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h2>💥 Triple Extorsion</h2>
+                    <p class="tagline">La nouvelle norme</p>
+                </div>
+
+                <div class="process-flow">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Chiffrement</h4>
+                            <p>Blocage données. Demande rançon pour clé déchiffrement</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Menace Fuite</h4>
+                            <p>Chantage : menace publier données Dark Web si pas paiement</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Attaque DDoS</h4>
+                            <p>Paralysie totale services pour forcer paiement rapide</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>🎯 Secteurs ciblés Afrique :</strong> Finance, Gouvernement, Télécoms, Énergie, Santé
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 18: DEEPFAKE EXEMPLE -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h2>🎭 Deepfake Illustratif</h2>
+                    <p class="tagline">Simulation appel vidéo</p>
+                </div>
+
+                <div class="deepfake-demo">
+                    <h3 style="color: var(--accent-blue); margin-bottom: 15px; font-size: 1.4rem;">Appel Zoom - Réunion Finance</h3>
+
+                    <div class="video-call-mockup">
+                        <div class="video-participants">
+                            <div class="participant">
+                                <div style="font-size: 2.5rem;">👤</div>
+                                <div class="participant-name">Vous (Comptable)</div>
+                            </div>
+
+                            <div class="participant fake">
+                                <div class="fake-badge">⚠️ DEEPFAKE</div>
+                                <div style="font-size: 2.5rem;">🤖</div>
+                                <div class="participant-name">CFO (FAUX)</div>
+                            </div>
+
+                            <div class="participant">
+                                <div style="font-size: 2.5rem;">👤</div>
+                                <div class="participant-name">Manager IT</div>
+                            </div>
+
+                            <div class="participant">
+                                <div style="font-size: 2.5rem;">👤</div>
+                                <div class="participant-name">Dir. RH</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning" style="margin-top: 15px; font-size: 1rem;">
+                        <strong>🎬 SCÉNARIO:</strong> "CFO" (deepfake) demande transfert 500K $ IMMÉDIAT. Autres participants (aussi deepfakes) confirment. Voix, visage - TOUT réel !
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 19: Protection Deepfake -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h2>✅ Se Protéger Deepfake</h2>
+                    <p class="tagline">Méthodes de vérification</p>
+                </div>
+
+                <div class="process-flow">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Vérification Canal Différent</h4>
+                            <p>Appel téléphone direct, rencontre en personne</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Code de Sécurité</h4>
+                            <p>Établir mot de passe secret avec supérieurs situations urgentes</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Validation Multiple</h4>
+                            <p>Demandes financières = TOUJOURS valider par 2+ personnes</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-success">
+                    <strong>✅ Règle :</strong> Pour transactions financières urgentes, TOUJOURS confirmer via 2 canaux différents minimum.
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 20: FraudGPT -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h2>🤖 FraudGPT & WormGPT</h2>
+                    <p class="tagline">IA criminelle accessible tous</p>
+                </div>
+
+                <div class="two-column">
+                    <div class="content-box">
+                        <h3>💰 Accessibilité</h3>
+                        <ul class="feature-list">
+                            <li><strong>200-1700 $/an</strong></li>
+                            <li><strong>+3000 ventes</strong></li>
+                            <li>Telegram/Discord</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-box">
+                        <h3>⚡ Capacités</h3>
+                        <ul class="feature-list">
+                            <li>Emails phishing parfaits</li>
+                            <li>Malware indétectable</li>
+                            <li>Faux documents</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="alert alert-danger">
+                    <strong>🚨 Impact :</strong> IA démocratise cybercrime - plus besoin compétences techniques !
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 21: BREAK Question 3 -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="break-slide">
+                    <span class="emoji">💭</span>
+                    <h2>Moment Réflexion</h2>
+                    <p>Face à ces menaces,<br>que faites-vous actuellement<br>pour vous protéger ?</p>
+                    <p style="font-size: 1.6rem;">Pensons solutions...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 22: TESTEUR MOT DE PASSE -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h2>🔑 Testez Votre Mot de Passe</h2>
+                    <p class="tagline">Est-il vraiment sécurisé ?</p>
+                </div>
+
+                <div class="password-tester">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 12px;">Entrez un mot de passe pour tester :</h3>
+
+                    <input 
+                        type="text" 
+                        class="password-input" 
+                        id="passwordInput" 
+                        placeholder="Saisissez un mot de passe..."
+                        oninput="testPasswordStrength()"
+                    />
+
+                    <div class="strength-meter">
+                        <div class="strength-bar" id="strengthBar"></div>
+                    </div>
+
+                    <div class="strength-text" id="strengthText">Entrez mot de passe</div>
+                </div>
+
+                <div class="content-box" style="margin-top: 15px;">
+                    <h3>Critères Mot de Passe Fort :</h3>
+                    <ul class="feature-list">
+                        <li><strong>12+ caractères</strong></li>
+                        <li><strong>Majuscules ET minuscules</strong></li>
+                        <li><strong>Chiffres ET symboles</strong> (!@#$%)</li>
+                        <li><strong>Unique chaque compte</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 23: MFA EXEMPLES -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h2>🔐 MFA - Exemples Concrets</h2>
+                    <p class="tagline">Trois méthodes sécurisation</p>
+                </div>
+
+                <div class="mfa-grid">
+                    <div class="mfa-example">
+                        <div class="mfa-icon">📱</div>
+                        <div class="mfa-title">Code SMS</div>
+                        <div class="mfa-description">Code 6 chiffres par SMS</div>
+                        <div class="mfa-code">847 293</div>
+                        <div class="alert alert-info" style="font-size: 0.85rem; margin-top: 10px; padding: 8px;">
+                            ✅ Simple<br>⚠️ SIM swapping
+                        </div>
+                    </div>
+
+                    <div class="mfa-example">
+                        <div class="mfa-icon">📲</div>
+                        <div class="mfa-title">App Auth</div>
+                        <div class="mfa-description">Google Authenticator, Authy</div>
+                        <div class="mfa-code">582 917</div>
+                        <div class="alert alert-success" style="font-size: 0.85rem; margin-top: 10px; padding: 8px;">
+                            ✅ Très sécurisé<br>✅ Hors ligne
+                        </div>
+                    </div>
+
+                    <div class="mfa-example">
+                        <div class="mfa-icon">🔑</div>
+                        <div class="mfa-title">Clé Matérielle</div>
+                        <div class="mfa-description">YubiKey, Titan Key</div>
+                        <div style="font-size: 3rem; margin: 12px 0;">🗝️</div>
+                        <div class="alert alert-success" style="font-size: 0.85rem; margin-top: 10px; padding: 8px;">
+                            ✅ Plus sécurisé<br>✅ Anti-phishing
+                        </div>
+                    </div>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 20px; padding: 20px;">
+                    <h3 style="font-size: 1.6rem;">💡 Recommandation</h3>
+                    <p style="font-size: 1.15rem;">Utilisez <strong>App Authenticator</strong> - meilleur compromis sécurité/praticité !</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 24: Protection Système -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h2>🛡️ Protection Système</h2>
+                    <p class="tagline">Sécuriser vos appareils</p>
+                </div>
+
+                <div class="process-flow">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Mises à Jour Auto</h4>
+                            <p>Ne jamais reporter updates système et logiciels</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Antivirus à Jour</h4>
+                            <p>Scanner régulièrement, protection temps réel active</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Sauvegardes Régulières</h4>
+                            <p>Stratégie 3-2-1 : 3 copies, 2 supports, 1 hors site</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-success">
+                    <strong>✅ Essentiel :</strong> Sauvegardes = votre meilleure assurance contre ransomware.
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 25: Protection Comportement -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h2>🛡️ Protection Comportementale</h2>
+                    <p class="tagline">Gestes quotidiens sécurité</p>
+                </div>
+
+                <div class="process-flow">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Pas de WiFi Public</h4>
+                            <p>Éviter pour transactions sensibles - Utiliser VPN si nécessaire</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Former Entourage</h4>
+                            <p>Partager connaissances famille, collègues, amis</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Signaler Incidents</h4>
+                            <p>Rapidement aux autorités et service IT</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>💡 Rappel :</strong> 98% cyberattaques exploitent erreur humaine. Vigilance = meilleure défense !
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 26: Détection -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h2>🔍 Méthodes Détection</h2>
+                    <p class="tagline">Combattre IA par IA</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Technologies Essentielles</h3>
+                    <ul class="feature-list">
+                        <li><strong>IA & Machine Learning :</strong> Détection anomalies comportementales</li>
+                        <li><strong>XDR (Surveillance étendue) :</strong> Visibilité complète réseau</li>
+                        <li><strong>Zero Trust :</strong> Ne faire confiance personne par défaut</li>
+                        <li><strong>MFA :</strong> Authentification multi-facteurs obligatoire</li>
+                    </ul>
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>💡 Principe :</strong> Ne pas attendre attaque - Détecter menaces AVANT dommages.
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 27: Contexte Africain - Opportunités -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h2>🚀 Opportunités Afrique</h2>
+                    <p class="tagline">Vous êtes l'avenir digital africain</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">53</div>
+                        <div class="stat-label">Opérateurs 5G dans 29 pays</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">270B $</div>
+                        <div class="stat-label">Projection économie mobile 2030</div>
+                    </div>
+                </div>
+
+                <div class="content-box">
+                    <h3>🎯 Initiatives</h3>
+                    <ul class="feature-list">
+                        <li><strong>UNDP :</strong> 500 jeunes formés cybersécurité 2025</li>
+                        <li><strong>Africa Safer Internet Day :</strong> Sensibilisation massive</li>
+                        <li><strong>Cybersafe Foundation :</strong> Cours gratuits français</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 28: Carrières -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h2>💼 Carrières Cybersécurité</h2>
+                    <p class="tagline">Transformez menace en opportunité</p>
+                </div>
+
+                <div class="two-column">
+                    <div class="content-box">
+                        <h3>🎯 Métiers</h3>
+                        <ul class="feature-list">
+                            <li><strong>Pentester :</strong> Tester sécurité</li>
+                            <li><strong>Analyste SOC :</strong> Surveiller 24/7</li>
+                            <li><strong>Ingénieur Cyber :</strong> Architectures sécurisées</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-box">
+                        <h3>✅ Avantages</h3>
+                        <ul class="feature-list">
+                            <li>💰 Salaires attractifs</li>
+                            <li>📈 Demande croissante</li>
+                            <li>🌍 Impact réel</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="alert alert-success">
+                    <strong>💡 Commencez :</strong> TryHackMe, HackTheBox, Cybersafe Foundation, CompTIA Security+
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 29: Messages Clés -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h2>🎯 5 Messages Clés</h2>
+                    <p class="tagline">L'essentiel à retenir</p>
+                </div>
+
+                <div class="process-flow">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>IA Transforme Menaces</h4>
+                            <p>Attaques plus sophistiquées, personnalisées, difficiles détecter</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Afrique Est Cible</h4>
+                            <p>93M attaques Soudan du Sud - Agissons maintenant</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Vigilance = Force</h4>
+                            <p>98% attaques exploitent erreur humaine</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Chacun a Rôle</h4>
+                            <p>Vous premier défenseur votre sécurité</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h4>Carrières Passionnantes</h4>
+                            <p>100K postes cybersécurité Afrique</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 30: Final Q&A -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="title-slide">
+                    <h1 style="font-size: 3.5rem;">Merci ! 🙏</h1>
+
+                    <div class="speaker-info">
+                        <h2>Questions & Réponses</h2>
+                        <p style="font-size: 1.3rem; margin: 20px 0;">
+                            La parole est à vous ! Posez questions, partagez expériences.
+                        </p>
+                    </div>
+
+                    <div class="highlight-box">
+                        <h3>🛡️ Restez Vigilants, Soyez Cyber-Smart !</h3>
+                        <p style="font-size: 1.3rem;">Ensemble, construisons Afrique digitale plus forte et sûre.</p>
+                    </div>
+
+                    <div class="content-box">
+                        <h3>📞 Contact</h3>
+                        <p style="font-size: 1.2rem;"><strong>Jean Pierre Mbula</strong><br>Hacker Éthique & Pentester</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const progressBar = document.getElementById('progressBar');
+        const slideCounter = document.getElementById('slideCounter');
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                }
+            });
+
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            progressBar.style.width = progress + '%';
+            slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function previousSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                previousSlide();
+            } else if (e.key === 'Home') {
+                currentSlide = 0;
+                updateSlide();
+            } else if (e.key === 'End') {
+                currentSlide = totalSlides - 1;
+                updateSlide();
+            }
+        });
+
+        // PASSWORD STRENGTH TESTER
+        function testPasswordStrength() {
+            const password = document.getElementById('passwordInput').value;
+            const strengthBar = document.getElementById('strengthBar');
+            const strengthText = document.getElementById('strengthText');
+
+            if (password.length === 0) {
+                strengthBar.style.width = '0%';
+                strengthText.textContent = 'Entrez mot de passe';
+                strengthText.style.color = 'var(--text-gray)';
+                return;
+            }
+
+            let strength = 0;
+            let feedback = [];
+
+            // Longueur
+            if (password.length >= 8) strength += 20;
+            if (password.length >= 12) strength += 20;
+            if (password.length >= 16) strength += 10;
+
+            // Majuscules
+            if (/[A-Z]/.test(password)) {
+                strength += 15;
+            } else {
+                feedback.push('majuscules');
+            }
+
+            // Minuscules
+            if (/[a-z]/.test(password)) {
+                strength += 15;
+            } else {
+                feedback.push('minuscules');
+            }
+
+            // Chiffres
+            if (/[0-9]/.test(password)) {
+                strength += 15;
+            } else {
+                feedback.push('chiffres');
+            }
+
+            // Symboles
+            if (/[^A-Za-z0-9]/.test(password)) {
+                strength += 15;
+            } else {
+                feedback.push('symboles');
+            }
+
+            // Mettre à jour barre
+            strengthBar.style.width = strength + '%';
+
+            // Déterminer force
+            if (strength < 40) {
+                strengthBar.style.background = 'linear-gradient(90deg, #dc2626, #f87171)';
+                strengthText.innerHTML = `❌ <strong>FAIBLE</strong><br>Ajoutez: ${feedback.join(', ')}`;
+                strengthText.style.color = '#fca5a5';
+            } else if (strength < 70) {
+                strengthBar.style.background = 'linear-gradient(90deg, #ea580c, #fb923c)';
+                strengthText.innerHTML = `⚠️ <strong>MOYEN</strong><br>Améliorez: ${feedback.join(', ')}`;
+                strengthText.style.color = '#fdba74';
+            } else {
+                strengthBar.style.background = 'linear-gradient(90deg, #16a34a, #4ade80)';
+                strengthText.innerHTML = '✅ <strong>FORT</strong><br>Excellent !';
+                strengthText.style.color = '#86efac';
+            }
+        }
+
+        updateSlide();
+    </script>
+</body>
+</html>
